@@ -220,6 +220,8 @@ Si cambias de forma de sentarte (silla nueva, mesa nueva, otra posición de la c
 | `motion-mirror calibrate` | Graba tu referencia de "sentado bien". Opciones: `--seconds`, `--camera`, `--fps`. |
 | `motion-mirror run` | Vigila la postura y el tiempo sentado y muestra avisos. |
 | `motion-mirror default-rules` | Imprime el archivo de reglas por defecto para que lo copies y edites. |
+| `motion-mirror contribute` | Opcional. Sesión guiada de 3 minutos que escribe un archivo de informe anónimo que puedes compartir ([cómo](docs/contribute-data.es.md)). No envía nada. |
+| `motion-mirror check-report ARCHIVO` | Comprueba que un informe contiene solo los campos permitidos. |
 
 Opciones de `run`:
 
@@ -305,15 +307,16 @@ Está previsto un modo sin cámara (solo actividad de teclado y ratón) para qui
 
 ## Principios de privacidad
 
-- **Todo es local.** Sin inferencia en la nube y sin telemetría. El único uso de red es la descarga única de los modelos (`download-models`) y la instalación de las librerías de Python.
+- **Todo es local.** Sin inferencia en la nube y sin telemetría. El único uso de red es la descarga única de los modelos (`download-models`) y la instalación de las librerías de Python. El programa nunca sube nada.
 - **No se guardan imágenes ni vídeo.** Los fotogramas se procesan en memoria y se descartan al instante. Solo se guardan tus números de calibración, en tu propio equipo, y puedes borrarlos cuando quieras.
 - **Voluntario y personal.** Tú decides activarlo y puedes apagarlo cuando quieras.
+- **Compartir datos es decisión tuya.** El comando opcional `contribute` solo escribe un pequeño archivo local con números anónimos (sin imágenes, sin puntos de la cara, sin nombre, sin fechas). Tú lo lees y lo envías tú mismo, o no. Mira [docs/contribute-data.es.md](docs/contribute-data.es.md).
 
 ## Uso previsto
 
 Motion Mirror es una **herramienta personal para quien usa el ordenador**. No está diseñada, y no debe desplegarse, para vigilar a empleados, estudiantes ni a ningún otro tercero.
 
-Inferir las emociones de las personas en entornos laborales y educativos está prohibido por el Reglamento de IA de la UE. Por eso el proyecto no tiene modo administrador, ni informes multiusuario, ni forma de enviar datos a nadie, y no se aceptarán contribuciones que los añadan.
+Inferir las emociones de las personas en entornos laborales y educativos está prohibido por el Reglamento de IA de la UE. Por eso el proyecto no tiene modo administrador, ni informes multiusuario, ni forma de que el programa envíe datos a nadie, y no se aceptarán contribuciones que los añadan. La única excepción es el archivo de informe opcional, anónimo y revisado por el usuario descrito arriba, que la persona comparte por su propia mano.
 
 ## Lo que no es
 
@@ -331,7 +334,7 @@ Los tests no necesitan cámara ni modelos.
 
 ## Contribuir
 
-Las incidencias y las ideas son bienvenidas. Ten presentes los principios de privacidad y el uso previsto de arriba: los cambios que los debiliten no se fusionarán.
+Las incidencias y las ideas son bienvenidas. También puedes ayudar a ajustar los umbrales [aportando un informe anónimo](docs/contribute-data.es.md). Ten presentes los principios de privacidad y el uso previsto de arriba: los cambios que los debiliten no se fusionarán.
 
 ## Licencia
 

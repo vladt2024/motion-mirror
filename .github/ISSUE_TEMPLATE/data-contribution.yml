@@ -1,0 +1,28 @@
+name: Data contribution (anonymous report)
+description: Share the anonymous report created by `motion-mirror contribute`.
+title: "Data contribution"
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Issues on GitHub are public.** Anyone can read what you paste here.
+        The report contains only anonymous numbers and three multiple-choice answers
+        (see `docs/contribute-data.md`), but read it first and only share it if you are comfortable.
+        Never paste images, names or anything else.
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Confirmation
+      options:
+        - label: I read the whole report file and I agree to share it publicly so it can be added to the Motion Mirror dataset.
+          required: true
+        - label: "`motion-mirror check-report` printed OK for this file."
+          required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Report (paste the full content of the .json file)
+      render: json
+    validations:
+      required: true

@@ -220,6 +220,8 @@ If you sit differently (new chair, new desk, new camera position), run `motion-m
 | `motion-mirror calibrate` | Records your "sitting well" reference. Options: `--seconds`, `--camera`, `--fps`. |
 | `motion-mirror run` | Watches posture and sitting time and shows nudges. |
 | `motion-mirror default-rules` | Prints the default rules file so you can copy and edit it. |
+| `motion-mirror contribute` | Optional. Guided 3-minute session that writes an anonymous report file you may share ([how](docs/contribute-data.md)). Sends nothing. |
+| `motion-mirror check-report FILE` | Checks that a report file contains only the allowed fields. |
 
 Options for `run`:
 
@@ -305,15 +307,16 @@ A camera-free mode (keyboard and mouse activity only) is planned as an alternati
 
 ## Privacy principles
 
-- **Everything is local.** No cloud inference and no telemetry. The only network use is the one-time model download (`download-models`) and installing the Python libraries.
+- **Everything is local.** No cloud inference and no telemetry. The only network use is the one-time model download (`download-models`) and installing the Python libraries. The program never uploads anything.
 - **No images or video are stored.** Frames are processed in memory and dropped immediately. Only your calibration numbers are kept, on your own machine, and you can delete them at any time.
 - **Opt-in and personal.** You choose to turn it on, and you can turn it off at any time.
+- **Sharing data is your decision.** The optional `contribute` command only writes a small local file of anonymous numbers (no images, no landmarks, no name, no dates). You read it and send it yourself, or not. See [docs/contribute-data.md](docs/contribute-data.md).
 
 ## Intended use
 
 Motion Mirror is a **personal tool for the person using the computer**. It is not designed, and must not be deployed, to monitor employees, students or any other third party.
 
-Inferring emotions of people in workplaces and educational settings is prohibited under the EU AI Act. For that reason the project has no administrator mode, no multi-user reporting and no way to send data to anyone else, and contributions that add them will not be accepted.
+Inferring emotions of people in workplaces and educational settings is prohibited under the EU AI Act. For that reason the project has no administrator mode, no multi-user reporting and no way for the program to send data to anyone else, and contributions that add them will not be accepted. The only exception is the optional, anonymous, user-reviewed report file described above, which the person shares by their own hand.
 
 ## What it is not
 
@@ -331,7 +334,7 @@ The tests need no camera and no models.
 
 ## Contributing
 
-Issues and ideas are welcome. Please keep the privacy principles and intended use above in mind: changes that weaken them will not be merged.
+Issues and ideas are welcome. You can also help tune the thresholds by [contributing an anonymous report](docs/contribute-data.md). Please keep the privacy principles and intended use above in mind: changes that weaken them will not be merged.
 
 ## License
 
